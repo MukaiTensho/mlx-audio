@@ -1,0 +1,206 @@
+<title>破碎灵魂对戒</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: a jeweller's bench — two synced viewing trays (apart / joined), tools beneath, then the unrolled seam and the numbers */
+:root {
+  --bg: #edf0f2;
+  --panel: #f8f9fa;
+  --stage: #e3e7ea;
+  --ink: #1c2023;
+  --muted: #5b646c;
+  --line: #d2d8dd;
+  --her: #a8634f;
+  --his: #4f6275;
+  --her-wash: #efc6b6;
+  --his-wash: #c3cfdb;
+  --focus: #2f6fb0;
+  --f-display: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --f-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171a; --panel: #1b1f23; --stage: #1d2226; --ink: #e6e9eb; --muted: #9aa3ab; --line: #2d3439;
+    --her: #e3a08a; --his: #a3b6c8; --her-wash: #6b4438; --his-wash: #3b4a59; --focus: #7fb2e6; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171a; --panel: #1b1f23; --stage: #1d2226; --ink: #e6e9eb; --muted: #9aa3ab; --line: #2d3439;
+  --her: #e3a08a; --his: #a3b6c8; --her-wash: #6b4438; --his-wash: #3b4a59; --focus: #7fb2e6; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.65; }
+.wrap { max-width: 1260px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: grid; gap: 22px; }
+header { display: grid; gap: 4px; }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 4vw, 38px); letter-spacing: 0.04em; margin: 0; line-height: 1.25; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.stage { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
+.view { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.view-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.view-head b { font-family: var(--f-display); font-weight: 700; font-size: 17px; letter-spacing: 0.06em; }
+.view-head small { color: var(--muted); font-size: 12.5px; }
+.cv { position: relative; aspect-ratio: 1 / 1; max-width: 100%; background: var(--stage); touch-action: none; }
+body[data-style="sketch"] .cv { background: #f6f4ef; }
+.cv canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; cursor: grab; }
+.cv canvas:active { cursor: grabbing; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; transition: opacity .15s; will-change: transform; }
+.tag i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; background: var(--panel); margin-left: -3.5px; flex: none; position: relative; z-index: 1; }
+.tag span { margin-left: 9px; padding: 1px 7px; border-radius: 3px; background: color-mix(in srgb, var(--panel) 86%, transparent); border: 1px solid currentColor; line-height: 1.5; }
+.tag-her { color: var(--her); } .tag-his { color: var(--his); }
+.tag-l { flex-direction: row-reverse; } .tag-l i { margin-left: 0; margin-right: -3.5px; }
+.tag-l span { margin-left: 0; margin-right: 9px; }
+.tag::before { content: ""; position: absolute; top: 50%; width: 10px; height: 1px; background: currentColor; left: 3px; }
+.tag-l::before { left: auto; right: 3px; }
+.tag-l { transform-origin: right center; }
+body[data-style="sketch"] .tag span { background: #f6f4efdd; }
+.sepbar { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.sepbar input { width: 120px; accent-color: var(--her); }
+.sepbar output { font-family: var(--f-mono); font-size: 12.5px; min-width: 52px; color: var(--ink); }
+
+.tools { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.tool { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tool > span { font-size: 12px; letter-spacing: 0.12em; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.seg button { font: inherit; font-size: 13.5px; padding: 5px 11px; background: transparent; color: var(--ink); border: 0; border-right: 1px solid var(--line); cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.seg button:hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; }
+.chk input { accent-color: var(--ink); }
+.hint { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+section.block { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px 18px 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+h2 { font-family: var(--f-display); font-weight: 700; font-size: 19px; letter-spacing: 0.05em; margin: 0; text-wrap: balance; }
+.strip-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#strip { display: block; width: 100%; min-width: 860px; height: auto; }
+.s-her { fill: var(--her-wash); } .s-his { fill: var(--his-wash); }
+.s-edge { fill: none; stroke: var(--ink); stroke-width: 1.1; }
+.s-stone { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+.s-tick { stroke: var(--muted); stroke-width: 1; }
+.s-num { font-family: var(--f-mono); font-size: 11px; fill: var(--muted); }
+.s-dir { font-size: 12px; fill: var(--ink); }
+.s-lab { font-size: 11.5px; font-weight: 500; }
+.s-lab.on-her { fill: var(--her); } .s-lab.on-his { fill: var(--his); } .s-lab.on-paper { fill: var(--ink); }
+.s-lead { stroke: var(--muted); stroke-width: 0.8; stroke-dasharray: 2 2; }
+.s-dot { stroke: var(--panel); stroke-width: 1; } .s-dot.on-her { fill: var(--her); } .s-dot.on-his { fill: var(--his); }
+.s-side { font-family: var(--f-display); font-size: 13px; fill: var(--muted); }
+
+.cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; }
+@media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+ol.points { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+ol.points li { max-width: 62ch; }
+ol.points b { font-weight: 500; }
+dl#nums { margin: 0; display: grid; }
+dl#nums .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+dl#nums .row:last-child { border-bottom: 0; }
+dl#nums dt { color: var(--muted); font-size: 13.5px; }
+dl#nums dd { margin: 0; font-family: var(--f-mono); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { dl#nums .row { grid-template-columns: 1fr; gap: 2px; } dl#nums dd { text-align: left; } }
+.caveat { font-size: 13px; color: var(--muted); margin: 0; max-width: 70ch; }
+.err { padding: 14px; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .tag { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>破碎灵魂对戒</h1>
+    <p class="lede">女戒在上，男戒在下。两枚戒指共用一条接合线：她的下沿、他的上沿各带一张侧脸，也各留着对方侧脸的缺口。左右两个视图是同一组模型，同步旋转。</p>
+  </header>
+
+  <div class="stage">
+    <figure class="view" id="viewA">
+      <div class="view-head"><b>分开</b>
+        <div class="sepbar"><label for="sepRange">上下间距</label><input type="range" id="sepRange" min="0" max="10" step="0.1" value="5"><output id="sepOut">5.0 mm</output></div>
+      </div>
+      <div class="cv"><canvas aria-label="分开状态的三维视图，可拖动旋转"></canvas><div class="labels"></div></div>
+    </figure>
+    <figure class="view" id="viewB">
+      <div class="view-head"><b>合拢</b><small>同一组戒指，只沿戒圈轴向移动</small></div>
+      <div class="cv"><canvas aria-label="合拢状态的三维视图，可拖动旋转"></canvas><div class="labels"></div></div>
+    </figure>
+  </div>
+
+  <div class="tools">
+    <div class="tool"><span>视角</span>
+      <div class="seg" id="presetGroup" role="group" aria-label="视角">
+        <button type="button" data-v="front" aria-pressed="false">正面</button>
+        <button type="button" data-v="faces" aria-pressed="true">侧脸</button>
+        <button type="button" data-v="close" aria-pressed="false">侧脸特写</button>
+        <button type="button" data-v="back" aria-pressed="false">背面</button>
+        <button type="button" data-v="left" aria-pressed="false">断口</button>
+        <button type="button" data-v="top" aria-pressed="false">俯视</button>
+        <button type="button" data-v="under" aria-pressed="false">仰视</button>
+      </div>
+    </div>
+    <div class="tool"><span>画面</span>
+      <div class="seg" id="styleGroup" role="group" aria-label="画面风格">
+        <button type="button" data-v="render" aria-pressed="true">金属</button>
+        <button type="button" data-v="sketch" aria-pressed="false">手稿</button>
+      </div>
+    </div>
+    <div class="tool"><span>材质</span>
+      <div class="seg" id="schemeGroup" role="group" aria-label="金属颜色">
+        <button type="button" data-v="duo" aria-pressed="true">玫瑰金 + 铂金</button>
+        <button type="button" data-v="plat" aria-pressed="false">双铂金</button>
+        <button type="button" data-v="gold" aria-pressed="false">双黄金</button>
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="spin"> 自动旋转</label>
+    <label class="chk"><input type="checkbox" id="tags" checked> 标注</label>
+    <p class="hint">拖动旋转，滚轮或双指缩放，右键或双指平移。</p>
+  </div>
+
+  <section class="block">
+    <h2>接合线展开</h2>
+    <p class="hint">把外圈沿 360° 摊平。上方是女戒、下方是男戒，中间留出的白缝只是为了看清两条边；它们是同一条曲线，合拢时间隙为零。</p>
+    <div class="strip-scroll"><svg id="strip" role="img" aria-label="接合线展开图：女戒下沿与男戒上沿是同一条曲线"></svg></div>
+  </section>
+
+  <div class="cols">
+    <section class="block">
+      <h2>结构怎么成立</h2>
+      <ol class="points">
+        <li><b>一条线，两枚戒指共用。</b>女戒下沿和男戒上沿是同一个接合面的上下两侧，不是各画一道相似的断口。</li>
+        <li><b>每条边上都有一张自己的脸和一个对方的缺口。</b>她的侧脸朝下伸进男戒，他的侧脸朝上伸进女戒，两张脸共用一条下颌线。</li>
+        <li><b>只能沿轴向装合，也一定能装合。</b>接合面在每个角度只有一个高度，所以没有倒扣、没有勾连；脸和断口同时充当定位键，只有一个对位角度能合上。</li>
+        <li><b>外形连续，内孔各按圈号。</b>两枚的外表面取自同一个回转面，合拢后外轮廓连在一起；内孔保留各自尺寸，在接缝内侧形成一个小台阶。</li>
+        <li><b>断面做喷砂，外表面抛光。</b>分开时能看到“伤口”的质感，合拢后断面全部藏进一条细缝。</li>
+      </ol>
+    </section>
+    <section class="block">
+      <h2>关键尺寸</h2>
+      <p class="hint">以下数字由页面里的同一个模型实时算出。</p>
+      <dl id="nums"></dl>
+    </section>
+  </div>
+
+  <section class="block">
+    <h2>还没有验证的部分</h2>
+    <p class="caveat">这是讨论造型用的概念模型。接合面在几何上完全重合，但实际生产还要处理铸造收缩、抛光损耗和配合公差（通常在 CAD 里给接合面留 0.02–0.05 mm 间隙，再配对修整）；镶口是示意，包边厚度和石头腰围公差要由起版师傅按实际钻石复核；圈号是示例值，换圈号需要重新生成外轮廓并复核女戒接合处壁厚。</p>
+  </section>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+try {
+/*DESIGN*/
+/*APP*/
+} catch (err) {
+  console.error(err);
+  for (const el of document.querySelectorAll('.cv')) el.innerHTML = '<p class="err">三维视图没能加载：' + String(err && err.message || err) + '</p>';
+}
+</script>

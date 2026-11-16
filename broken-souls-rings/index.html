@@ -1,0 +1,1143 @@
+<title>破碎灵魂对戒</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: a jeweller's bench — two synced viewing trays (apart / joined), tools beneath, then the unrolled seam and the numbers */
+:root {
+  --bg: #edf0f2;
+  --panel: #f8f9fa;
+  --stage: #e3e7ea;
+  --ink: #1c2023;
+  --muted: #5b646c;
+  --line: #d2d8dd;
+  --her: #a8634f;
+  --his: #4f6275;
+  --her-wash: #efc6b6;
+  --his-wash: #c3cfdb;
+  --focus: #2f6fb0;
+  --f-display: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --f-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171a; --panel: #1b1f23; --stage: #1d2226; --ink: #e6e9eb; --muted: #9aa3ab; --line: #2d3439;
+    --her: #e3a08a; --his: #a3b6c8; --her-wash: #6b4438; --his-wash: #3b4a59; --focus: #7fb2e6; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171a; --panel: #1b1f23; --stage: #1d2226; --ink: #e6e9eb; --muted: #9aa3ab; --line: #2d3439;
+  --her: #e3a08a; --his: #a3b6c8; --her-wash: #6b4438; --his-wash: #3b4a59; --focus: #7fb2e6; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.65; }
+.wrap { max-width: 1260px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: grid; gap: 22px; }
+header { display: grid; gap: 4px; }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 4vw, 38px); letter-spacing: 0.04em; margin: 0; line-height: 1.25; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.stage { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
+.view { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.view-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.view-head b { font-family: var(--f-display); font-weight: 700; font-size: 17px; letter-spacing: 0.06em; }
+.view-head small { color: var(--muted); font-size: 12.5px; }
+.cv { position: relative; aspect-ratio: 1 / 1; max-width: 100%; background: var(--stage); touch-action: none; }
+body[data-style="sketch"] .cv { background: #f6f4ef; }
+.cv canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; cursor: grab; }
+.cv canvas:active { cursor: grabbing; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; transition: opacity .15s; will-change: transform; }
+.tag i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; background: var(--panel); margin-left: -3.5px; flex: none; position: relative; z-index: 1; }
+.tag span { margin-left: 9px; padding: 1px 7px; border-radius: 3px; background: color-mix(in srgb, var(--panel) 86%, transparent); border: 1px solid currentColor; line-height: 1.5; }
+.tag-her { color: var(--her); } .tag-his { color: var(--his); }
+.tag-l { flex-direction: row-reverse; } .tag-l i { margin-left: 0; margin-right: -3.5px; }
+.tag-l span { margin-left: 0; margin-right: 9px; }
+.tag::before { content: ""; position: absolute; top: 50%; width: 10px; height: 1px; background: currentColor; left: 3px; }
+.tag-l::before { left: auto; right: 3px; }
+.tag-l { transform-origin: right center; }
+body[data-style="sketch"] .tag span { background: #f6f4efdd; }
+.sepbar { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.sepbar input { width: 120px; accent-color: var(--her); }
+.sepbar output { font-family: var(--f-mono); font-size: 12.5px; min-width: 52px; color: var(--ink); }
+
+.tools { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.tool { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tool > span { font-size: 12px; letter-spacing: 0.12em; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.seg button { font: inherit; font-size: 13.5px; padding: 5px 11px; background: transparent; color: var(--ink); border: 0; border-right: 1px solid var(--line); cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.seg button:hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; }
+.chk input { accent-color: var(--ink); }
+.hint { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+section.block { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px 18px 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+h2 { font-family: var(--f-display); font-weight: 700; font-size: 19px; letter-spacing: 0.05em; margin: 0; text-wrap: balance; }
+.strip-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#strip { display: block; width: 100%; min-width: 860px; height: auto; }
+.s-her { fill: var(--her-wash); } .s-his { fill: var(--his-wash); }
+.s-edge { fill: none; stroke: var(--ink); stroke-width: 1.1; }
+.s-stone { fill: var(--panel); stroke: var(--ink); stroke-width: 1; }
+.s-tick { stroke: var(--muted); stroke-width: 1; }
+.s-num { font-family: var(--f-mono); font-size: 11px; fill: var(--muted); }
+.s-dir { font-size: 12px; fill: var(--ink); }
+.s-lab { font-size: 11.5px; font-weight: 500; }
+.s-lab.on-her { fill: var(--her); } .s-lab.on-his { fill: var(--his); } .s-lab.on-paper { fill: var(--ink); }
+.s-lead { stroke: var(--muted); stroke-width: 0.8; stroke-dasharray: 2 2; }
+.s-dot { stroke: var(--panel); stroke-width: 1; } .s-dot.on-her { fill: var(--her); } .s-dot.on-his { fill: var(--his); }
+.s-side { font-family: var(--f-display); font-size: 13px; fill: var(--muted); }
+
+.cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; }
+@media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+ol.points { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+ol.points li { max-width: 62ch; }
+ol.points b { font-weight: 500; }
+dl#nums { margin: 0; display: grid; }
+dl#nums .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+dl#nums .row:last-child { border-bottom: 0; }
+dl#nums dt { color: var(--muted); font-size: 13.5px; }
+dl#nums dd { margin: 0; font-family: var(--f-mono); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { dl#nums .row { grid-template-columns: 1fr; gap: 2px; } dl#nums dd { text-align: left; } }
+.caveat { font-size: 13px; color: var(--muted); margin: 0; max-width: 70ch; }
+.err { padding: 14px; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .tag { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>破碎灵魂对戒</h1>
+    <p class="lede">女戒在上，男戒在下。两枚戒指共用一条接合线：她的下沿、他的上沿各带一张侧脸，也各留着对方侧脸的缺口。左右两个视图是同一组模型，同步旋转。</p>
+  </header>
+
+  <div class="stage">
+    <figure class="view" id="viewA">
+      <div class="view-head"><b>分开</b>
+        <div class="sepbar"><label for="sepRange">上下间距</label><input type="range" id="sepRange" min="0" max="10" step="0.1" value="5"><output id="sepOut">5.0 mm</output></div>
+      </div>
+      <div class="cv"><canvas aria-label="分开状态的三维视图，可拖动旋转"></canvas><div class="labels"></div></div>
+    </figure>
+    <figure class="view" id="viewB">
+      <div class="view-head"><b>合拢</b><small>同一组戒指，只沿戒圈轴向移动</small></div>
+      <div class="cv"><canvas aria-label="合拢状态的三维视图，可拖动旋转"></canvas><div class="labels"></div></div>
+    </figure>
+  </div>
+
+  <div class="tools">
+    <div class="tool"><span>视角</span>
+      <div class="seg" id="presetGroup" role="group" aria-label="视角">
+        <button type="button" data-v="front" aria-pressed="false">正面</button>
+        <button type="button" data-v="faces" aria-pressed="true">侧脸</button>
+        <button type="button" data-v="close" aria-pressed="false">侧脸特写</button>
+        <button type="button" data-v="back" aria-pressed="false">背面</button>
+        <button type="button" data-v="left" aria-pressed="false">断口</button>
+        <button type="button" data-v="top" aria-pressed="false">俯视</button>
+        <button type="button" data-v="under" aria-pressed="false">仰视</button>
+      </div>
+    </div>
+    <div class="tool"><span>画面</span>
+      <div class="seg" id="styleGroup" role="group" aria-label="画面风格">
+        <button type="button" data-v="render" aria-pressed="true">金属</button>
+        <button type="button" data-v="sketch" aria-pressed="false">手稿</button>
+      </div>
+    </div>
+    <div class="tool"><span>材质</span>
+      <div class="seg" id="schemeGroup" role="group" aria-label="金属颜色">
+        <button type="button" data-v="duo" aria-pressed="true">玫瑰金 + 铂金</button>
+        <button type="button" data-v="plat" aria-pressed="false">双铂金</button>
+        <button type="button" data-v="gold" aria-pressed="false">双黄金</button>
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="spin"> 自动旋转</label>
+    <label class="chk"><input type="checkbox" id="tags" checked> 标注</label>
+    <p class="hint">拖动旋转，滚轮或双指缩放，右键或双指平移。</p>
+  </div>
+
+  <section class="block">
+    <h2>接合线展开</h2>
+    <p class="hint">把外圈沿 360° 摊平。上方是女戒、下方是男戒，中间留出的白缝只是为了看清两条边；它们是同一条曲线，合拢时间隙为零。</p>
+    <div class="strip-scroll"><svg id="strip" role="img" aria-label="接合线展开图：女戒下沿与男戒上沿是同一条曲线"></svg></div>
+  </section>
+
+  <div class="cols">
+    <section class="block">
+      <h2>结构怎么成立</h2>
+      <ol class="points">
+        <li><b>一条线，两枚戒指共用。</b>女戒下沿和男戒上沿是同一个接合面的上下两侧，不是各画一道相似的断口。</li>
+        <li><b>每条边上都有一张自己的脸和一个对方的缺口。</b>她的侧脸朝下伸进男戒，他的侧脸朝上伸进女戒，两张脸共用一条下颌线。</li>
+        <li><b>只能沿轴向装合，也一定能装合。</b>接合面在每个角度只有一个高度，所以没有倒扣、没有勾连；脸和断口同时充当定位键，只有一个对位角度能合上。</li>
+        <li><b>外形连续，内孔各按圈号。</b>两枚的外表面取自同一个回转面，合拢后外轮廓连在一起；内孔保留各自尺寸，在接缝内侧形成一个小台阶。</li>
+        <li><b>断面做喷砂，外表面抛光。</b>分开时能看到“伤口”的质感，合拢后断面全部藏进一条细缝。</li>
+      </ol>
+    </section>
+    <section class="block">
+      <h2>关键尺寸</h2>
+      <p class="hint">以下数字由页面里的同一个模型实时算出。</p>
+      <dl id="nums"></dl>
+    </section>
+  </div>
+
+  <section class="block">
+    <h2>还没有验证的部分</h2>
+    <p class="caveat">这是讨论造型用的概念模型。接合面在几何上完全重合，但实际生产还要处理铸造收缩、抛光损耗和配合公差（通常在 CAD 里给接合面留 0.02–0.05 mm 间隙，再配对修整）；镶口是示意，包边厚度和石头腰围公差要由起版师傅按实际钻石复核；圈号是示例值，换圈号需要重新生成外轮廓并复核女戒接合处壁厚。</p>
+  </section>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+try {
+// ===== design core: one shared joint surface, two rings =====
+// Units: millimetres. Ring axis = +y. Men's ring bottom at y = 0, women's top at y = H.
+// Angle θ (deg) around the axis: 0 = front (her stone), 90 = right side (the two faces), 180 = back (his stone).
+// Joint surface: y = J(θ), a single-valued height field over the annulus.
+//   women's ring occupies y >= J(θ); men's ring occupies y <= J(θ).
+//   => contact faces are the same surface, and pure axial motion separates them (no undercut is possible).
+
+const TAU = Math.PI * 2;
+const DEG = Math.PI / 180;
+
+function pchip(xs, ys) {
+  const n = xs.length, h = [], d = [], m = new Array(n);
+  for (let i = 0; i < n - 1; i++) { h[i] = xs[i + 1] - xs[i]; d[i] = (ys[i + 1] - ys[i]) / h[i]; }
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] <= 0) m[i] = 0;
+    else { const w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1]; m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]); }
+  }
+  return (x) => {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[n - 1]) return ys[n - 1];
+    let lo = 0, hi = n - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (xs[mid] > x) hi = mid; else lo = mid; }
+    const t = (x - xs[lo]) / h[lo], t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * ys[lo] + (t3 - 2 * t2 + t) * h[lo] * m[lo] + (-2 * t3 + 3 * t2) * ys[lo + 1] + (t3 - t2) * h[lo] * m[lo + 1];
+  };
+}
+
+// Face profiles in millimetres: u runs from the forehead (0) to under the chin; v = relief off the joint baseline.
+// Each face is read with its nose pointing into the other ring. Her face hangs down from her ring, his rises from his.
+const HER_FACE = [
+  [0.00, 0.00], [0.20, 0.45], [0.55, 0.80], [1.10, 1.00], [1.70, 1.10], [2.10, 1.16], [2.32, 1.12],
+  [2.62, 0.86], [2.82, 0.88], [3.40, 1.40], [3.95, 1.95], [4.15, 2.12], [4.30, 2.08], [4.58, 1.72],
+  [4.92, 1.24], [5.12, 1.02], [5.32, 1.12], [5.50, 1.34], [5.64, 1.36], [5.82, 1.08], [5.98, 1.24],
+  [6.12, 1.26], [6.42, 0.86], [6.80, 1.14], [7.05, 1.16], [7.30, 0.92], [7.45, 0.72],
+];
+const HIS_FACE = [
+  [0.00, 0.00], [0.20, 0.48], [0.60, 0.86], [1.20, 1.06], [1.80, 1.20], [2.15, 1.34], [2.40, 1.36],
+  [2.74, 0.90], [2.94, 0.93], [3.30, 1.20], [3.55, 1.44], [3.75, 1.50], [4.25, 2.12], [4.45, 2.36],
+  [4.60, 2.32], [4.90, 1.90], [5.22, 1.40], [5.40, 1.12], [5.62, 1.24], [5.78, 1.34], [5.94, 1.10],
+  [6.10, 1.28], [6.40, 0.90], [6.82, 1.36], [7.27, 1.42], [7.52, 1.16], [7.72, 0.96],
+];
+
+const DESIGN = {
+  womenCirc: 52.0,     // inner circumference, mm (women's ring)
+  menCirc: 59.0,       // inner circumference, mm (men's ring)
+  H: 7.8,              // stacked height
+  Rref: 10.6,          // radius used to convert arc length <-> angle
+  smoothMM: 0.07,      // edge softening of the joint line (gaussian sigma, mm)
+  // slow baseline of the joint (deg, y); features ride on it
+  baseline: [[0, 4.05], [30, 4.25], [53, 4.32], [73, 4.34], [102.6, 3.86], [124, 3.95], [150, 4.3], [180, 4.6], [240, 5.0], [285, 4.75], [330, 4.45]],
+  // outer surface of the stacked pair: one surface of revolution R(y) shared by both rings
+  profile: [[0, 10.98], [0.5, 11.22], [1.2, 11.38], [2.2, 11.42], [3.5, 11.22], [4.8, 10.88], [6.2, 10.46], [7.8, 10.05]],
+  herCap: { inner: 0.5, outer: 0.75 },
+  hisCap: { inner: 0.55, outer: 0.8 },
+  herInnerRound: [0.70, 0.80],  // her inner edge at the joint (radial, axial) - not a contact zone
+  hisInnerRound: 0.20,          // his inner edge at the joint
+  seamBevel: 0.05,              // hairline break on both outer seam edges
+  faceJunction: 88,             // where the two faces share their jaw line (deg)
+  bridgeMM: 0.5,
+  faceSlant: 0.16,
+  features: [
+    { kind: 'poly', id: 'front', owner: 'her', pts: [[-27, 0], [-7, -1.55], [2, -1.7], [10, -1.25], [12.5, -1.0], [14.5, -1.1], [26, 0]] },
+    { kind: 'face', id: 'herFace', owner: 'her', crown: 52, sign: -1, dir: 1, scale: 0.82, pts: HER_FACE },
+    { kind: 'face', id: 'hisFace', owner: 'his', crown: 123.7, sign: 1, dir: -1, scale: 0.82, pts: HIS_FACE },
+    { kind: 'poly', id: 'back', owner: 'his', pts: [[154, 0], [163, 0.55], [165.5, 1.15], [183, 1.4], [192, 1.2], [195, 0.7], [199, 0.8], [207, 0]] },
+    { kind: 'poly', id: 'leftA', owner: 'her', pts: [[220, 0], [236, -0.55], [241, -1.3], [244.5, -0.45], [248, -0.3], [253, 0]] },
+    { kind: 'poly', id: 'leftB', owner: 'his', pts: [[265, 0], [270, 0.85], [284, 1.0], [287.5, 0.4], [294, 0.55], [300, 0]] },
+  ],
+  herStone: { theta: 0, y: 5.2, d: 3.8 },
+  hisStone: { theta: 180, y: 2.85, d: 3.3 },
+};
+
+function featureValue(f, deg) {
+  if (f.kind === 'poly') {
+    const p = f.pts, a0 = p[0][0], a1 = p[p.length - 1][0];
+    for (const off of [0, -360, 360]) {
+      const a = deg + off;
+      if (a >= a0 && a <= a1) {
+        for (let i = 0; i < p.length - 1; i++) {
+          if (a >= p[i][0] && a <= p[i + 1][0]) {
+            const t = (a - p[i][0]) / (p[i + 1][0] - p[i][0]);
+            return p[i][1] + t * (p[i + 1][1] - p[i][1]);
+          }
+        }
+      }
+    }
+    return 0;
+  }
+  if (f.kind === 'face') {
+    let u = (deg - f.crown) * f.dir;
+    u = ((u % 360) + 360) % 360;
+    const sm = u * DEG * f._Rref;               // arc length from the crown, mm
+    const X = f._X, V = f._V;
+    if (sm > X[X.length - 1]) return 0;
+    let lo = 0, hi = X.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (X[mid] > sm) hi = mid; else lo = mid; }
+    const t = (sm - X[lo]) / (X[hi] - X[lo] || 1);
+    return f.sign * (V[lo] + t * (V[hi] - V[lo]));
+  }
+  return 0;
+}
+
+function buildModel(D = DESIGN) {
+  const rw = D.womenCirc / TAU, rm = D.menCirc / TAU;
+  const faces = [];
+  for (const f of D.features) {
+    if (f.kind !== 'face') continue;
+    f._fn = pchip(f.pts.map((q) => q[0]), f.pts.map((q) => q[1]));
+    f._uEnd = f.pts[f.pts.length - 1][0];
+    f._Rref = D.Rref;
+    // slant: features lean toward the other face (u' = u*scale + k*v); must stay monotone (no undercut)
+    const NS = 3000, X = new Float64Array(NS + 1), V = new Float64Array(NS + 1);
+    let noseX = 0, noseV = -1;
+    for (let i = 0; i <= NS; i++) {
+      const u = (f._uEnd * i) / NS, v = f._fn(u);
+      X[i] = u * f.scale + D.faceSlant * v; V[i] = v;
+      if (i && X[i] <= X[i - 1]) throw new Error('face profile folds over: reduce faceSlant');
+      if (v > noseV) { noseV = v; noseX = X[i]; }
+    }
+    f._X = X; f._V = V;
+    const len = X[NS];
+    // place the pair around the shared jaw line
+    const half = (D.bridgeMM / 2 + len) / D.Rref / DEG;
+    f.crown = D.faceJunction - f.dir * half;
+    const endDeg = f.crown + f.dir * (len / D.Rref) / DEG;
+    f._noseDeg = f.crown + f.dir * (noseX / D.Rref) / DEG;
+    faces.push({ id: f.id, owner: f.owner, crown: f.crown, end: endDeg, nose: f._noseDeg, endV: f.sign * f.pts[f.pts.length - 1][1], sign: f.sign, dir: f.dir, pts: f.pts });
+  }
+  // the two faces share one jaw line: a straight bridge from her chin to his chin
+  const fh = faces.find((q) => q.id === 'herFace'), fm = faces.find((q) => q.id === 'hisFace');
+  const bridge = { kind: 'poly', id: 'jaw', owner: 'both', pts: [[fh.end, fh.endV], [fm.end, fm.endV]] };
+  const feats = [...D.features, bridge];
+  // periodic baseline
+  const bl = D.baseline, bx = [], by = [];
+  for (const off of [-360, 0, 360]) for (const [d, y] of bl) { bx.push(d + off); by.push(y); }
+  const baseFn = pchip(bx, by);
+
+  // raw joint, dense sampling
+  const N = 7200, raw = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    const deg = (i / N) * 360;
+    let v = baseFn(deg);
+    for (const f of feats) v += featureValue(f, deg);
+    raw[i] = v;
+  }
+  // gaussian softening (circular)
+  const sigDeg = (D.smoothMM / D.Rref) / DEG, step = 360 / N;
+  const half = Math.ceil((3 * sigDeg) / step), w = [];
+  let ws = 0;
+  for (let k = -half; k <= half; k++) { const g = Math.exp(-0.5 * ((k * step) / sigDeg) ** 2); w.push(g); ws += g; }
+  const Jd = new Float64Array(N);
+  for (let i = 0; i < N; i++) {
+    let s = 0;
+    for (let k = -half; k <= half; k++) s += w[k + half] * raw[(i + k + N) % N];
+    Jd[i] = s / ws;
+  }
+  const J = (thRad) => {
+    let u = (thRad / TAU) * N; u = ((u % N) + N) % N;
+    const i0 = Math.floor(u), t = u - i0;
+    return Jd[i0] * (1 - t) + Jd[(i0 + 1) % N] * t;
+  };
+  const Jdeg = (deg) => J(deg * DEG);
+  const R = pchip(D.profile.map((p) => p[0]), D.profile.map((p) => p[1]));
+  const dR = (y) => (R(y + 1e-4) - R(y - 1e-4)) / 2e-4;
+  return { D, rw, rm, N, Jd, J, Jdeg, R, dR, faces, baseFn, features: feats };
+}
+
+// ---------- 2D helpers ----------
+function arcPts(cx, cy, r, a0, a1, n) {
+  const out = [];
+  for (let i = 0; i <= n; i++) { const a = a0 + ((a1 - a0) * i) / n; out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+  return out;
+}
+// fillet between incoming direction d1 and outgoing d2 at corner C (left turn), radius rho
+function fillet(C, d1, d2, rho, n) {
+  const n1 = [-d1[1], d1[0]];
+  const cross = d1[0] * d2[1] - d1[1] * d2[0], dot = d1[0] * d2[0] + d1[1] * d2[1];
+  const turn = Math.atan2(cross, dot);
+  const t = rho * Math.tan(turn / 2);
+  const T1 = [C[0] - d1[0] * t, C[1] - d1[1] * t];
+  const ctr = [T1[0] + n1[0] * rho, T1[1] + n1[1] * rho];
+  const a0 = Math.atan2(T1[1] - ctr[1], T1[0] - ctr[0]);
+  return arcPts(ctr[0], ctr[1], rho, a0, a0 + turn, n);
+}
+function norm2(v) { const l = Math.hypot(v[0], v[1]); return [v[0] / l, v[1] / l]; }
+
+// ---------- cross sections (CCW in the (r, y) half-plane) ----------
+// Each section is a list of patches; each patch is an array of [r, y] (same count for every θ).
+function makeSections(M) {
+  const { D, rw, rm, R, dR } = M;
+  const H = D.H, b = D.seamBevel;
+  // her cap (fixed): outer wall going up -> top going left -> inner wall going down
+  const hc = D.herCap;
+  const yo = H; const dOut = norm2([dR(H - 0.3), 1]);
+  const Cout = [R(H), H];
+  const capHer = [];
+  const f1 = fillet(Cout, dOut, [-1, 0], hc.outer, 10);
+  const f2 = fillet([rw, H], [-1, 0], [0, -1], hc.inner, 9);
+  capHer.push(...f1, ...f2);
+  const herCapStartY = capHer[0][1], herCapEndY = capHer[capHer.length - 1][1];
+  // his cap (fixed): inner wall going down -> bottom going right -> outer wall going up
+  const mc = D.hisCap;
+  const g1 = fillet([rm, 0], [0, -1], [1, 0], mc.inner, 9);
+  const g2 = fillet([R(0), 0], [1, 0], norm2([dR(0.3), 1]), mc.outer, 10);
+  const capHis = [...g1, ...g2];
+  const hisCapStartY = capHis[0][1], hisCapEndY = capHis[capHis.length - 1][1];
+  const NOW = 16, NIW = 9, NRND = 7;
+
+  function her(Jv) {
+    const [ra, rv] = D.herInnerRound, RJ = R(Jv);
+    const joint = [[rw + ra, Jv], [(rw + ra + RJ - b) / 2, Jv], [RJ - b, Jv]];
+    const bevel = [[RJ - b, Jv], [R(Jv + b), Jv + b]];
+    const shell = [];
+    for (let i = 0; i < NOW; i++) { const y = Jv + b + ((capHer[0][1] - Jv - b) * i) / NOW; shell.push([R(y), y]); }
+    shell.push(...capHer);
+    for (let i = 1; i <= NIW; i++) { const y = herCapEndY + ((Jv + rv - herCapEndY) * i) / NIW; shell.push([rw, y]); }
+    const round = [];
+    for (let i = 0; i <= NRND; i++) { const a = Math.PI + (0.5 * Math.PI * i) / NRND; round.push([rw + ra + ra * Math.cos(a), Jv + rv + rv * Math.sin(a)]); }
+    return { joint, bevel, shell, round };
+  }
+  function his(Jv) {
+    const rt = D.hisInnerRound, RJ = R(Jv);
+    const shell = [];
+    for (let i = 0; i < NIW; i++) { const y = Jv - rt + ((hisCapStartY - (Jv - rt)) * i) / NIW; shell.push([rm, y]); }
+    shell.push(...capHis);
+    for (let i = 1; i <= NOW; i++) { const y = hisCapEndY + ((Jv - b - hisCapEndY) * i) / NOW; shell.push([R(y), y]); }
+    const bevel = [[R(Jv - b), Jv - b], [RJ - b, Jv]];
+    const joint = [[RJ - b, Jv], [(RJ - b + rm + rt) / 2, Jv], [rm + rt, Jv]];
+    const round = arcPts(rm + rt, Jv - rt, rt, 0.5 * Math.PI, Math.PI, NRND);
+    return { shell, bevel, joint, round };
+  }
+  return { her, his, capHer, capHis };
+}
+
+// ---------- mesh building (plain arrays) ----------
+function loftPatch(sectionsByTheta, thetas, analyticNormals) {
+  const N = thetas.length, K = sectionsByTheta[0].length;
+  const pos = new Float32Array(N * K * 3), nor = new Float32Array(N * K * 3);
+  for (let i = 0; i < N; i++) {
+    const th = thetas[i], s = Math.sin(th), c = Math.cos(th), sec = sectionsByTheta[i];
+    for (let k = 0; k < K; k++) {
+      const [r, y] = sec[k], o = (i * K + k) * 3;
+      pos[o] = r * s; pos[o + 1] = y; pos[o + 2] = r * c;
+      if (analyticNormals) {
+        const a = sec[Math.max(0, k - 1)], bb = sec[Math.min(K - 1, k + 1)];
+        const tr = bb[0] - a[0], ty = bb[1] - a[1];
+        const l = Math.hypot(tr, ty) || 1;
+        const nr = ty / l, ny = -tr / l;
+        nor[o] = nr * s; nor[o + 1] = ny; nor[o + 2] = nr * c;
+      }
+    }
+  }
+  const idx = new Uint32Array(N * (K - 1) * 6);
+  let q = 0;
+  for (let i = 0; i < N; i++) {
+    const i1 = (i + 1) % N;
+    for (let k = 0; k < K - 1; k++) {
+      const a = i * K + k, b = i * K + k + 1, c = i1 * K + k + 1, d = i1 * K + k;
+      idx[q++] = a; idx[q++] = d; idx[q++] = b;
+      idx[q++] = b; idx[q++] = d; idx[q++] = c;
+    }
+  }
+  if (!analyticNormals) computeNormals(pos, idx, nor);
+  return { pos, nor, idx };
+}
+
+function computeNormals(pos, idx, nor) {
+  nor.fill(0);
+  for (let t = 0; t < idx.length; t += 3) {
+    const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
+    const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
+    const vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    for (const o of [a, b, c]) { nor[o] += nx; nor[o + 1] += ny; nor[o + 2] += nz; }
+  }
+  for (let o = 0; o < nor.length; o += 3) {
+    const l = Math.hypot(nor[o], nor[o + 1], nor[o + 2]) || 1;
+    nor[o] /= l; nor[o + 1] /= l; nor[o + 2] /= l;
+  }
+}
+
+function mergeMeshes(list) {
+  let nv = 0, ni = 0;
+  for (const m of list) { nv += m.pos.length; ni += m.idx.length; }
+  const pos = new Float32Array(nv), nor = new Float32Array(nv), idx = new Uint32Array(ni);
+  let ov = 0, oi = 0;
+  for (const m of list) {
+    pos.set(m.pos, ov); nor.set(m.nor, ov);
+    const base = ov / 3;
+    for (let i = 0; i < m.idx.length; i++) idx[oi + i] = m.idx[i] + base;
+    ov += m.pos.length; oi += m.idx.length;
+  }
+  return { pos, nor, idx };
+}
+
+function buildRingMeshes(M, which, Ntheta = 1800) {
+  const S = makeSections(M);
+  const thetas = [], secs = { joint: [], bevel: [], shell: [], round: [] };
+  for (let i = 0; i < Ntheta; i++) {
+    const th = (i / Ntheta) * TAU; thetas.push(th);
+    const s = which === 'her' ? S.her(M.J(th)) : S.his(M.J(th));
+    for (const k in secs) secs[k].push(s[k]);
+  }
+  return {
+    shell: loftPatch(secs.shell, thetas, true),
+    joint: loftPatch(secs.joint, thetas, false),
+    bevel: loftPatch(secs.bevel, thetas, false),
+    round: loftPatch(secs.round, thetas, false),
+  };
+}
+
+// ---------- lathe (for settings / stones), placed on the ring ----------
+// profile: closed CCW list of [rho, h] in the lathe's half-plane (rho >= 0), h along the local axis
+function latheMesh(profile, seg = 96, closedProfile = true) {
+  const K = profile.length + (closedProfile ? 1 : 0);
+  const prof = closedProfile ? [...profile, profile[0]] : profile;
+  const pos = new Float32Array(seg * K * 3), nor = new Float32Array(seg * K * 3);
+  for (let i = 0; i < seg; i++) {
+    const a = (i / seg) * TAU, ca = Math.cos(a), sa = Math.sin(a);
+    for (let k = 0; k < K; k++) {
+      const [rho, h] = prof[k], o = (i * K + k) * 3;
+      pos[o] = rho * ca; pos[o + 1] = h; pos[o + 2] = rho * sa;
+    }
+  }
+  const idx = [];
+  for (let i = 0; i < seg; i++) {
+    const i1 = (i + 1) % seg;
+    for (let k = 0; k < K - 1; k++) {
+      const a = i * K + k, b = i * K + k + 1, c = i1 * K + k + 1, d = i1 * K + k;
+      idx.push(a, b, d, b, c, d);
+    }
+  }
+  const m = { pos, nor, idx: Uint32Array.from(idx) };
+  computeNormals(m.pos, m.idx, m.nor);
+  return m;
+}
+
+// local frame on the outer surface: axis follows the surface normal of R(y)
+function surfaceFrame(M, thetaDeg, y) {
+  const th = thetaDeg * DEG, s = Math.sin(th), c = Math.cos(th);
+  const r0 = M.R(y), slope = M.dR(y);
+  let ax = [1, -slope]; const l = Math.hypot(ax[0], ax[1]); ax = [ax[0] / l, ax[1] / l];
+  const axis = [ax[0] * s, ax[1], ax[0] * c];          // outward, tilted with the surface
+  const tang = [c, 0, -s];                               // around the ring
+  const up = [axis[1] * tang[2] - axis[2] * tang[1], axis[2] * tang[0] - axis[0] * tang[2], axis[0] * tang[1] - axis[1] * tang[0]];
+  const origin = [r0 * s, y, r0 * c];
+  return { origin, axis, tang, up };
+}
+// map lathe-local (x, h, z) -> world, where lathe axis is local +y (h)
+function placeMesh(m, F) {
+  const pos = new Float32Array(m.pos.length), nor = new Float32Array(m.nor.length);
+  for (let o = 0; o < m.pos.length; o += 3) {
+    const x = m.pos[o], h = m.pos[o + 1], z = m.pos[o + 2];
+    for (let j = 0; j < 3; j++) pos[o + j] = F.origin[j] + F.axis[j] * h + F.up[j] * x + F.tang[j] * z;
+    const nx = m.nor[o], nh = m.nor[o + 1], nz = m.nor[o + 2];
+    for (let j = 0; j < 3; j++) nor[o + j] = F.axis[j] * nh + F.up[j] * nx + F.tang[j] * nz;
+  }
+  return { pos, nor, idx: m.idx };
+}
+
+function signedVolume(m) {
+  let v = 0; const p = m.pos, I = m.idx;
+  for (let t = 0; t < I.length; t += 3) {
+    const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
+    v += p[a] * (p[b + 1] * p[c + 2] - p[b + 2] * p[c + 1]) - p[a + 1] * (p[b] * p[c + 2] - p[b + 2] * p[c]) + p[a + 2] * (p[b] * p[c + 1] - p[b + 1] * p[c]);
+  }
+  return v / 6;
+}
+
+// bezel profile (closed, CCW in (rho, h)); h = 0 at the surface reference, stone girdle at hg
+function bezelProfile(dStone, kind) {
+  const rs = dStone / 2;
+  if (kind === 'cup') {
+    const hg = 0.72, lipTop = hg + 0.24;
+    return [
+      [rs - 0.32, -0.7], [rs + 0.50, -0.7], [rs + 0.50, -0.35], [rs + 0.42, 0.05], [rs + 0.36, hg - 0.2],
+      [rs + 0.35, lipTop - 0.08], [rs + 0.30, lipTop - 0.01], [rs + 0.22, lipTop], [rs - 0.04, lipTop - 0.02],
+      [rs - 0.10, lipTop - 0.08], [rs - 0.10, hg + 0.06], [rs - 0.01, hg + 0.01], [rs - 0.01, hg - 0.04],
+      [rs - 0.32, hg - 0.30],
+    ];
+  }
+  // low collar (near flush) for his stone
+  const hg = 0.06, lipTop = hg + 0.2;
+  return [
+    [rs - 0.3, -0.75], [rs + 0.36, -0.75], [rs + 0.34, -0.1], [rs + 0.30, lipTop - 0.08], [rs + 0.25, lipTop - 0.01],
+    [rs + 0.16, lipTop], [rs - 0.03, lipTop - 0.02], [rs - 0.08, lipTop - 0.07], [rs - 0.08, hg + 0.05],
+    [rs - 0.01, hg + 0.01], [rs - 0.01, hg - 0.04], [rs - 0.3, hg - 0.3],
+  ];
+}
+function bezelGirdleH(kind) { return kind === 'cup' ? 0.72 : 0.06; }
+
+// round brilliant, girdle top at h = 0, axis +h; diameter D
+function brilliant(Dm) {
+  const r = Dm / 2, hc = 0.162 * Dm, hp = 0.431 * Dm, tg = 0.025 * Dm, rt = 0.28 * Dm;
+  const P = (rho, a, h) => [rho * Math.cos(a), h, rho * Math.sin(a)];
+  const tris = [];
+  const T = [], S = [], G = [], Gb = [], L = [];
+  const crownH = (rho) => hc * (r - rho) / (r - rt);
+  for (let k = 0; k < 8; k++) {
+    const a = (k * Math.PI) / 4;
+    T.push(P(rt, a, hc));
+    const rsS = rt + 0.52 * (r - rt);
+    S.push(P(rsS, a + Math.PI / 8, crownH(rsS) * 0.98));
+    const rl = 0.24 * r;
+    L.push(P(rl, a + Math.PI / 8, -tg - hp * (1 - 0.24)));
+  }
+  for (let j = 0; j < 16; j++) { const a = (j * Math.PI) / 8; G.push(P(r, a, 0)); Gb.push(P(r, a, -tg)); }
+  const C = [0, -tg - hp, 0];
+  const tc = [0, hc, 0];
+  for (let k = 0; k < 8; k++) {
+    const k1 = (k + 1) % 8, km = (k + 7) % 8;
+    tris.push([tc, T[k1], T[k]]);                                  // table
+    tris.push([T[k], T[k1], S[k]]);                               // star
+    tris.push([T[k], S[k], G[2 * k]]); tris.push([T[k], G[2 * k], S[km]]); // bezel kite
+    tris.push([S[k], G[2 * k + 1], G[2 * k]]); tris.push([S[k], G[(2 * k + 2) % 16], G[2 * k + 1]]); // upper girdle
+    tris.push([C, L[km], Gb[2 * k]]); tris.push([C, Gb[2 * k], L[k]]); // pavilion main
+    tris.push([L[k], Gb[2 * k], Gb[2 * k + 1]]); tris.push([L[k], Gb[2 * k + 1], Gb[(2 * k + 2) % 16]]); // lower girdle
+  }
+  for (let j = 0; j < 16; j++) {
+    const j1 = (j + 1) % 16;
+    tris.push([G[j], G[j1], Gb[j1]]); tris.push([G[j], Gb[j1], Gb[j]]);
+  }
+  const pos = new Float32Array(tris.length * 9), nor = new Float32Array(tris.length * 9), idx = new Uint32Array(tris.length * 3);
+  tris.forEach((t, i) => {
+    t.forEach((p, j) => { pos.set(p, i * 9 + j * 3); idx[i * 3 + j] = i * 3 + j; });
+  });
+  const m = { pos, nor, idx };
+  // orient outward: flip triangles whose normal points toward the axis centroid
+  for (let i = 0; i < tris.length; i++) {
+    const o = i * 9;
+    const ax = pos[o], ay = pos[o + 1], az = pos[o + 2], bx = pos[o + 3], by = pos[o + 4], bz = pos[o + 5], cx = pos[o + 6], cy = pos[o + 7], cz = pos[o + 8];
+    const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3 - (hc - hp) / 2, mz = (az + bz + cz) / 3;
+    if (nx * mx + ny * my + nz * mz < 0) { // swap b,c
+      pos[o + 3] = cx; pos[o + 4] = cy; pos[o + 5] = cz; pos[o + 6] = bx; pos[o + 7] = by; pos[o + 8] = bz;
+    }
+  }
+  computeNormals(pos, idx, nor);
+  return m;
+}
+
+function buildSettings(M) {
+  const D = M.D;
+  const out = {};
+  for (const [who, st, kind] of [['her', D.herStone, 'cup'], ['his', D.hisStone, 'collar']]) {
+    const F = surfaceFrame(M, st.theta, st.y);
+    let bez = latheMesh(bezelProfile(st.d, kind), 120, true);
+    if (signedVolume(bez) < 0) { const I = bez.idx; for (let t = 0; t < I.length; t += 3) { const tmp = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = tmp; } computeNormals(bez.pos, bez.idx, bez.nor); }
+    const stone = brilliant(st.d);
+    const hg = bezelGirdleH(kind);
+    // lift stone so girdle top sits at hg
+    for (let o = 0; o < stone.pos.length; o += 3) stone.pos[o + 1] += hg;
+    out[who] = { bezel: placeMesh(bez, F), stone: placeMesh(stone, F), frame: F };
+  }
+  return out;
+}
+
+// ---------- checks ----------
+function analyse(M, settings) {
+  const { D, rw, rm, R, J } = M;
+  const b = D.seamBevel;
+  let minHer = 1e9, minHis = 1e9, minContact = 1e9, maxHerWall = 0, minHerWallJ = 1e9, maxSlope = 0, jMin = 1e9, jMax = -1e9;
+  const n = 7200;
+  for (let i = 0; i < n; i++) {
+    const th = (i / n) * TAU, y = J(th);
+    jMin = Math.min(jMin, y); jMax = Math.max(jMax, y);
+    minHer = Math.min(minHer, D.H - y);
+    minHis = Math.min(minHis, y);
+    minContact = Math.min(minContact, R(y) - b - (rm + D.hisInnerRound));
+    maxHerWall = Math.max(maxHerWall, R(y) - rw);
+    minHerWallJ = Math.min(minHerWallJ, R(y) - rw);
+    const y2 = J(th + TAU / n), ds = (TAU / n) * R(y);
+    maxSlope = Math.max(maxSlope, Math.abs(Math.atan2(y2 - y, ds)) * 180 / Math.PI);
+  }
+  // setting clearance: her parts must stay above J, his below J
+  const clr = {};
+  for (const who of ['her', 'his']) {
+    let m = 1e9;
+    for (const part of ['bezel', 'stone']) {
+      const p = settings[who][part].pos;
+      for (let o = 0; o < p.length; o += 3) {
+        const th = Math.atan2(p[o], p[o + 2]), y = p[o + 1];
+        const d = who === 'her' ? y - J(th) : J(th) - y;
+        m = Math.min(m, d);
+      }
+    }
+    clr[who] = m;
+  }
+  return {
+    rw, rm, herInnerDia: 2 * rw, hisInnerDia: 2 * rm,
+    herTopWall: R(D.H) - rw, hisBodyWall: R(1.0) - rm,
+    herMinHeight: minHer, hisMinHeight: minHis, jMin, jMax,
+    minContactWidth: minContact, herWallAtSeam: [minHerWallJ, maxHerWall],
+    maxSeamSlopeDeg: maxSlope, settingClearance: clr,
+  };
+}
+
+// ===== viewer =====
+const M = buildModel(DESIGN);
+const SET = buildSettings(M);
+const REPORT = analyse(M, SET);
+const H = DESIGN.H;
+
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+function geom(m) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(m.nor, 3));
+  g.setIndex(new THREE.BufferAttribute(m.idx, 1));
+  g.computeBoundingSphere();
+  return g;
+}
+
+// ---------- geometry ----------
+const NTH = matchMedia('(pointer: coarse)').matches ? 1200 : 1800;
+const herM = buildRingMeshes(M, 'her', NTH), hisM = buildRingMeshes(M, 'his', NTH);
+const G = {
+  herPol: geom(mergeMeshes([herM.shell, herM.bevel, herM.round])),
+  herSat: geom(herM.joint),
+  hisPol: geom(mergeMeshes([hisM.shell, hisM.bevel, hisM.round])),
+  hisSat: geom(hisM.joint),
+  herBez: geom(SET.her.bezel), hisBez: geom(SET.his.bezel),
+  herStone: geom(SET.her.stone), hisStone: geom(SET.his.stone),
+};
+const VOL = {
+  her: signedVolume(mergeMeshes([herM.shell, herM.bevel, herM.round, herM.joint])),
+  his: signedVolume(mergeMeshes([hisM.shell, hisM.bevel, hisM.round, hisM.joint])),
+};
+
+// ---------- materials ----------
+const METAL = { rose: '#eab7a2', plat: '#d9d8d4', yellow: '#f0cb84' };
+const SCHEME = { duo: ['rose', 'plat'], plat: ['plat', 'plat'], gold: ['yellow', 'yellow'] };
+const pbr = {
+  herPol: new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.14 }),
+  herSat: new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.36 }),
+  hisPol: new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.14 }),
+  hisSat: new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.36 }),
+  stone: new THREE.MeshPhysicalMaterial({
+    color: '#f4f7fb', metalness: 1, roughness: 0.02, envMapIntensity: 1.35, flatShading: true,
+    iridescence: 0.55, iridescenceIOR: 1.8, iridescenceThicknessRange: [250, 700], clearcoat: 1, clearcoatRoughness: 0,
+  }),};
+const flat = {
+  herPol: new THREE.MeshBasicMaterial({ color: '#e5a28c' }),
+  herSat: new THREE.MeshBasicMaterial({ color: '#c47d6a' }),
+  hisPol: new THREE.MeshBasicMaterial({ color: '#9fb3c6' }),
+  hisSat: new THREE.MeshBasicMaterial({ color: '#7489a0' }),
+  stone: new THREE.MeshBasicMaterial({ color: '#e9f2f8' }),
+};
+function applyScheme(key) {
+  const [a, b] = SCHEME[key];
+  pbr.herPol.color.set(METAL[a]); pbr.herSat.color.set(METAL[a]);
+  pbr.hisPol.color.set(METAL[b]); pbr.hisSat.color.set(METAL[b]);
+  const sk = key === 'duo' ? ['#e5a28c', '#c47d6a', '#9fb3c6', '#7489a0'] : key === 'plat' ? ['#b9c4cf', '#8d9aa8', '#a9b5c1', '#7d8a98'] : ['#ebc477', '#c99c4c', '#e2b867', '#bf923f'];
+  flat.herPol.color.set(sk[0]); flat.herSat.color.set(sk[1]); flat.hisPol.color.set(sk[2]); flat.hisSat.color.set(sk[3]);
+}
+
+// ---------- scene ----------
+const scene = new THREE.Scene();
+const herG = new THREE.Group(), hisG = new THREE.Group();
+scene.add(herG, hisG);
+function addMesh(group, g, key) {
+  const m = new THREE.Mesh(g, pbr[key]);
+  m.userData.key = key;
+  group.add(m);
+  return m;
+}
+addMesh(herG, G.herPol, 'herPol'); addMesh(herG, G.herSat, 'herSat'); addMesh(herG, G.herBez, 'herPol'); addMesh(herG, G.herStone, 'stone');
+addMesh(hisG, G.hisPol, 'hisPol'); addMesh(hisG, G.hisSat, 'hisSat'); addMesh(hisG, G.hisBez, 'hisPol'); addMesh(hisG, G.hisStone, 'stone');
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-30, 60, 50); scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 0.7); rim.position.set(40, 20, -50); scene.add(rim);
+
+// construction lines (sketch only): ring axis + top/bottom guide circles
+const guides = new THREE.Group();
+{
+  const mat = new THREE.LineDashedMaterial({ color: '#6d6f73', dashSize: 1.2, gapSize: 0.8 });
+  const ax = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -9, 0), new THREE.Vector3(0, H + 9, 0)]);
+  const l = new THREE.Line(ax, mat); l.computeLineDistances(); guides.add(l);
+  const mk = (y, r) => {
+    const pts = []; for (let i = 0; i <= 128; i++) { const a = (i / 128) * TAU; pts.push(new THREE.Vector3(r * Math.sin(a), y, r * Math.cos(a))); }
+    const c = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#8d8f93' }));
+    return c;
+  };
+  guides.userData.circles = [mk(0, M.R(0) + 1.2), mk(H, M.R(H) + 1.2)];
+  guides.add(...guides.userData.circles);
+}
+guides.visible = false;
+scene.add(guides);
+
+// ---------- camera + panels ----------
+const camera = new THREE.PerspectiveCamera(26, 1, 2, 400);
+const target = new THREE.Vector3(0, H / 2, 0);
+const state = { style: 'render', scheme: 'duo', sep: 5, spin: false, tags: true, dirty: true };
+
+function sph(az, el, dist) {
+  const a = (az * Math.PI) / 180, e = (el * Math.PI) / 180;
+  return new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(dist);
+}
+const R0 = M.R(4.2);
+const faceMid = (M.faces[0].end + M.faces[1].end) / 2;
+const PRESETS = {
+  front: { az: 18, el: 9, dist: 64, t: [0, H / 2, 0] },
+  faces: { az: faceMid, el: 4, dist: 64, t: [0, H / 2, 0] },
+  back: { az: 196, el: 9, dist: 64, t: [0, H / 2, 0] },
+  left: { az: 262, el: 7, dist: 64, t: [0, H / 2, 0] },
+  top: { az: 70, el: 48, dist: 64, t: [0, H / 2, 0] },
+  under: { az: 70, el: -38, dist: 64, t: [0, H / 2, 0] },
+  close: { az: faceMid, el: 2, dist: 30, t: [R0 * 0.82 * Math.sin((faceMid * Math.PI) / 180), 4.3, R0 * 0.82 * Math.cos((faceMid * Math.PI) / 180)] },
+};
+camera.position.copy(target).add(sph(PRESETS.faces.az - 24, 9, 64));
+
+class Panel {
+  constructor(el, kind) {
+    this.el = el; this.kind = kind;
+    this.canvas = el.querySelector('canvas');
+    this.labels = el.querySelector('.labels');
+    this.r = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance' });
+    this.r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.r.toneMapping = THREE.NeutralToneMapping;
+    this.r.toneMappingExposure = 1.05;
+    const pm = new THREE.PMREMGenerator(this.r);
+    this.env = pm.fromScene(new RoomEnvironment(), 0.035).texture;
+    pm.dispose();
+    this.controls = new OrbitControls(camera, this.canvas);
+    this.controls.target = target;
+    this.controls.enableDamping = true; this.controls.dampingFactor = 0.08;
+    this.controls.minDistance = 18; this.controls.maxDistance = 160;
+    this.controls.enablePan = true;
+    this.controls.addEventListener('start', () => stopTween());
+    this.controls.addEventListener('change', () => { state.dirty = true; });
+    this.w = 1; this.h = 1;
+    this.sk = null;
+    this.makeLabels();
+  }
+  sep() { return this.kind === 'apart' ? state.sep : 0; }
+  resize(w, h) {
+    this.w = w; this.h = h;
+    this.r.setSize(w, h, false);
+    if (this.sk) { this.sk.dispose(); this.sk = null; }
+    state.dirty = true;
+  }
+  makeLabels() {
+    const fh = M.faces.find((f) => f.id === 'herFace'), fm = M.faces.find((f) => f.id === 'hisFace');
+    const onSeam = (deg, who) => {
+      const th = (deg * Math.PI) / 180, y = M.J(th), r = M.R(y) + 0.1;
+      return { who, p: new THREE.Vector3(r * Math.sin(th), y, r * Math.cos(th)), n: new THREE.Vector3(Math.sin(th), 0, Math.cos(th)) };
+    };
+    const stone = (S, who) => {
+      const F = S.frame, h = 1.0;
+      return { who, p: new THREE.Vector3(F.origin[0] + F.axis[0] * h, F.origin[1] + F.axis[1] * h, F.origin[2] + F.axis[2] * h), n: new THREE.Vector3(F.axis[0], 0, F.axis[2]).normalize() };
+    };
+    this.anchors = [
+      { text: '她的侧脸', side: 'l', ...onSeam(fh.nose, 'her') },
+      { text: '他的侧脸', side: 'r', ...onSeam(fm.nose, 'his') },
+    ];
+    for (const a of this.anchors) {
+      const d = document.createElement('div');
+      d.className = 'tag tag-' + a.who + ' tag-' + a.side;
+      d.innerHTML = '<i></i><span>' + a.text + '</span>';
+      this.labels.appendChild(d);
+      a.el = d;
+    }
+  }
+  placeLabels() {
+    const show = state.tags;
+    const s = this.sep();
+    const v = new THREE.Vector3(), toCam = new THREE.Vector3();
+    for (const a of this.anchors) {
+      v.copy(a.p); v.y += a.who === 'her' ? s / 2 : -s / 2;
+      toCam.copy(camera.position).sub(v).normalize();
+      const facing = a.n.dot(toCam);
+      v.project(camera);
+      const x = (v.x * 0.5 + 0.5) * this.w, y = (-v.y * 0.5 + 0.5) * this.h;
+      const vis = show && facing > 0.12 && v.z < 1 && x > 8 && x < this.w - 8 && y > 8 && y < this.h - 8;
+      a.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(${a.side === 'l' ? '-100%' : '0'}, -50%)`;
+      a.el.style.opacity = vis ? Math.min(1, (facing - 0.12) * 4).toFixed(2) : '0';
+    }
+  }
+  render() {
+    const s = this.sep();
+    herG.position.y = s / 2; hisG.position.y = -s / 2;
+    guides.position.y = 0;
+    guides.userData.circles[0].position.y = -s / 2;
+    guides.userData.circles[1].position.y = s / 2;
+    if (state.style === 'sketch') this.renderSketch();
+    else {
+      scene.environment = this.env;
+      scene.background = new THREE.Color(css('--stage') || '#e9ecef');
+      this.r.setRenderTarget(null);
+      this.r.render(scene, camera);
+    }
+    this.placeLabels();
+  }
+  ensureSketch() {
+    if (this.sk) return this.sk;
+    const pr = this.r.getPixelRatio(), W = Math.max(2, Math.floor(this.w * pr)), Hh = Math.max(2, Math.floor(this.h * pr));
+    const color = new THREE.WebGLRenderTarget(W, Hh, { samples: 4 });
+    const depthRT = new THREE.WebGLRenderTarget(W, Hh);
+    depthRT.depthTexture = new THREE.DepthTexture(W, Hh);
+    const normal = depthRT;
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+      uniforms: {
+        tColor: { value: color.texture }, tNormal: { value: normal.texture }, tDepth: { value: depthRT.depthTexture },
+        res: { value: new THREE.Vector2(W, Hh) }, dpr: { value: pr }, cnear: { value: camera.near }, cfar: { value: camera.far },
+        paper: { value: new THREE.Color('#f6f4ef') }, ink: { value: new THREE.Color('#2b2a2c') },
+      },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+      fragmentShader: SKETCH_FRAG, depthTest: false, depthWrite: false,
+    }));
+    const oscene = new THREE.Scene(); oscene.add(quad);
+    const ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    this.sk = { color, normal, depthRT, quad, oscene, ocam, dispose() { color.dispose(); depthRT.dispose(); quad.geometry.dispose(); quad.material.dispose(); } };
+    return this.sk;
+  }
+  renderSketch() {
+    const sk = this.ensureSketch();
+    const r = this.r;
+    scene.environment = null; scene.background = null;
+    // pass 1: flat washes + construction lines
+    scene.traverse((o) => { if (o.isMesh && o.userData.key) o.material = flat[o.userData.key]; });
+    guides.visible = true;
+    r.setRenderTarget(sk.color); r.setClearColor(0x000000, 0); r.clear(); r.render(scene, camera);
+    // pass 2: normals + depth
+    guides.visible = false;
+    scene.overrideMaterial = normalMat;
+    r.setRenderTarget(sk.depthRT); r.setClearColor(0x8080ff, 1); r.clear(); r.render(scene, camera);
+    scene.overrideMaterial = null;
+    scene.traverse((o) => { if (o.isMesh && o.userData.key) o.material = pbr[o.userData.key]; });
+    r.setRenderTarget(null); r.setClearColor(0x000000, 1);
+    r.render(sk.oscene, sk.ocam);
+  }
+}
+const normalMat = new THREE.MeshNormalMaterial();
+
+const SKETCH_FRAG = `
+uniform sampler2D tColor; uniform sampler2D tNormal; uniform sampler2D tDepth;
+uniform vec2 res; uniform float dpr; uniform float cnear; uniform float cfar; uniform vec3 paper; uniform vec3 ink;
+varying vec2 vUv;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.-2.*f);
+  return mix(mix(hash(i), hash(i+vec2(1.,0.)), u.x), mix(hash(i+vec2(0.,1.)), hash(i+vec2(1.,1.)), u.x), u.y); }
+float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 4; i++){ v += a*noise(p); p *= 2.03; a *= .5; } return v; }
+float lin(vec2 uv){ float z = texture2D(tDepth, uv).x; float n = z*2.-1.; return (2.*cnear*cfar)/(cfar+cnear-n*(cfar-cnear)); }
+float edgeAt(vec2 uv, float s){
+  vec2 px = s / res;
+  float d0 = lin(uv); vec3 n0 = texture2D(tNormal, uv).xyz;
+  float e = 0.;
+  vec2 o[4]; o[0] = vec2(px.x,0.); o[1] = vec2(-px.x,0.); o[2] = vec2(0.,px.y); o[3] = vec2(0.,-px.y);
+  for (int i = 0; i < 4; i++){
+    float d = lin(uv+o[i]); vec3 n = texture2D(tNormal, uv+o[i]).xyz;
+    e = max(e, smoothstep(0.012, 0.035, abs(d-d0)/max(d0,1.)));
+    e = max(e, smoothstep(0.22, 0.5, length(n-n0)));
+  }
+  return e;
+}
+void main(){
+  vec2 fc = gl_FragCoord.xy / dpr;
+  vec2 wob = (vec2(fbm(fc/70.), fbm(fc/70. + 9.1)) - .5) * 2.2 * dpr / res;
+  float e1 = edgeAt(vUv + wob, dpr);
+  float e2 = edgeAt(vUv - wob*1.6 + vec2(0.6, -0.4)*dpr/res, dpr*1.4);
+  vec2 bleed = (vec2(fbm(vUv*5.), fbm(vUv*5.+3.7)) - .5) * 0.018;
+  vec4 wash = texture2D(tColor, vUv + bleed);
+  vec4 base = texture2D(tColor, vUv);
+  float grain = fbm(fc/2.2);
+  vec3 col = paper * (0.965 + 0.05*grain);
+  vec3 n = normalize(texture2D(tNormal, vUv).xyz * 2. - 1.);
+  float lam = dot(n, normalize(vec3(-0.45, 0.55, 0.7)));
+  float lit = clamp(lam * 0.5 + 0.5, 0., 1.);
+  float strength = mix(1.0, 0.55, smoothstep(0.2, 0.95, lit));
+  strength *= 1.0 - 0.6 * smoothstep(0.9, 0.99, lit);           // paper left white as a highlight
+  float wa = wash.a * strength * (0.82 + 0.35*fbm(vUv*9. + 2.));
+  vec3 tint = wash.a > 0.001 ? wash.rgb / max(wash.a, 0.001) : vec3(1.);
+  col = mix(col, col * pow(tint, vec3(1.35)), clamp(wa, 0., 1.));
+  // pencil shading from view normals
+  float shade = base.a * smoothstep(0.25, -0.45, lam);
+  float hatch = smoothstep(0.16, 0.0, abs(fract((fc.x*0.7 + fc.y)/4.2) - .5)) * shade;
+  float hatch2 = smoothstep(0.14, 0.0, abs(fract((fc.x*0.7 - fc.y)/4.6) - .5)) * smoothstep(0.55, 0.9, shade);
+  col = mix(col, ink, (hatch * 0.42 + hatch2 * 0.3) * (0.6 + 0.6*grain));
+  float lines = max(e1, e2 * 0.4);
+  col = mix(col, ink, lines * (0.85 + 0.15*grain));
+  // construction lines (drawn into the wash pass as dark, low alpha)
+  gl_FragColor = linearToOutputTexel(vec4(col, 1.));
+}`;
+
+// ---------- tween ----------
+let tween = null;
+function stopTween() { tween = null; }
+function goPreset(name, instant) {
+  const p = PRESETS[name];
+  const toT = new THREE.Vector3(...p.t);
+  const toP = toT.clone().add(sph(p.az, p.el, p.dist));
+  if (instant || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    target.copy(toT); camera.position.copy(toP); camera.lookAt(target); state.dirty = true; return;
+  }
+  const fromT = target.clone();
+  const off = camera.position.clone().sub(target);
+  const fromS = new THREE.Spherical().setFromVector3(off);
+  const toS = new THREE.Spherical().setFromVector3(toP.clone().sub(toT));
+  let dth = toS.theta - fromS.theta; dth = Math.atan2(Math.sin(dth), Math.cos(dth));
+  tween = { t0: performance.now(), dur: 750, fromT, toT, fromS, toS, dth };
+}
+function stepTween(now) {
+  if (!tween) return false;
+  let k = Math.min(1, (now - tween.t0) / tween.dur); const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  target.lerpVectors(tween.fromT, tween.toT, e);
+  const s = new THREE.Spherical(
+    tween.fromS.radius + (tween.toS.radius - tween.fromS.radius) * e,
+    tween.fromS.phi + (tween.toS.phi - tween.fromS.phi) * e,
+    tween.fromS.theta + tween.dth * e,
+  );
+  camera.position.copy(target).add(new THREE.Vector3().setFromSpherical(s));
+  camera.lookAt(target);
+  if (k >= 1) tween = null;
+  return true;
+}
+
+// ---------- boot ----------
+const panels = [new Panel(document.getElementById('viewA'), 'apart'), new Panel(document.getElementById('viewB'), 'joined')];
+applyScheme(state.scheme);
+const ro = new ResizeObserver(() => {
+  for (const p of panels) { const b = p.el.querySelector('.cv').getBoundingClientRect(); p.resize(Math.max(2, Math.round(b.width)), Math.max(2, Math.round(b.height))); }
+  const p0 = panels[0];
+  camera.aspect = p0.w / p0.h; camera.updateProjectionMatrix();
+});
+for (const p of panels) ro.observe(p.el.querySelector('.cv'));
+camera.lookAt(target);
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  let moved = stepTween(now);
+  if (state.spin && !tween) {
+    const off = camera.position.clone().sub(target);
+    off.applyAxisAngle(new THREE.Vector3(0, 1, 0), dt * 0.35);
+    camera.position.copy(target).add(off); camera.lookAt(target); moved = true;
+  }
+  for (const p of panels) if (p.controls.update()) moved = true;
+  if (moved || state.dirty) { for (const p of panels) p.render(); state.dirty = false; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__app = { camera, target, state, panels, goPreset, M };
+
+// ---------- UI ----------
+function seg(groupId, onPick) {
+  const g = document.getElementById(groupId);
+  g.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    for (const x of g.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    onPick(b.dataset.v);
+  });
+}
+seg('presetGroup', (v) => { goPreset(v); });
+seg('styleGroup', (v) => { state.style = v; document.body.dataset.style = v; state.dirty = true; });
+seg('schemeGroup', (v) => { state.scheme = v; applyScheme(v); state.dirty = true; });
+document.getElementById('sepRange').addEventListener('input', (e) => { state.sep = +e.target.value; document.getElementById('sepOut').textContent = state.sep.toFixed(1) + ' mm'; state.dirty = true; });
+document.getElementById('spin').addEventListener('change', (e) => { state.spin = e.target.checked; });
+document.getElementById('tags').addEventListener('change', (e) => { state.tags = e.target.checked; state.dirty = true; });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { state.dirty = true; });
+new MutationObserver(() => { state.dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+// ---------- unrolled seam ----------
+(function drawStrip() {
+  const svg = document.getElementById('strip');
+  const sc = 11, a0 = -30, Ltot = TAU * DESIGN.Rref, gap = 1.4, padL = 34, padT = 44;
+  const X = (deg) => padL + ((deg - a0) / 360) * Ltot * sc;
+  const Y = (y) => padT + (H + gap - y) * sc;
+  const W = X(a0 + 360) + 16, Hh = Y(0) + 46;
+  svg.setAttribute('viewBox', `0 0 ${W.toFixed(0)} ${Hh.toFixed(0)}`);
+  const pts = [];
+  for (let i = 0; i <= 2400; i++) { const d = a0 + (360 * i) / 2400; pts.push([X(d), M.Jdeg(d)]); }
+  const top = 'M' + pts.map(([x, y]) => `${x.toFixed(2)},${Y(y + gap).toFixed(2)}`).join('L');
+  const bot = 'M' + pts.map(([x, y]) => `${x.toFixed(2)},${Y(y).toFixed(2)}`).join('L');
+  const xe = pts[pts.length - 1][0], xs = pts[0][0];
+  let s = '';
+  s += `<path class="s-her" d="${top}L${xe},${Y(H + gap)}L${xs},${Y(H + gap)}Z"/>`;
+  s += `<path class="s-his" d="${bot}L${xe},${Y(0)}L${xs},${Y(0)}Z"/>`;
+  s += `<path class="s-edge" d="${top}"/><path class="s-edge" d="${bot}"/>`;
+  // stones as seen on the unrolled outer surface
+  const stoneAt = {};
+  for (const [st, who, lift] of [[DESIGN.herStone, 'her', gap], [DESIGN.hisStone, 'his', 0]]) {
+    let d = st.theta; if (d >= a0 + 360) d -= 360; if (d < a0) d += 360;
+    const cx = X(d), cy = Y(st.y + lift), r = (st.d / 2) * sc;
+    stoneAt[who] = { d, y: st.y + lift, r: st.d / 2 };
+    s += `<circle class="s-stone" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}"/>`;
+  }
+  // axis
+  for (let d = -30; d <= 330; d += 15) {
+    const x = X(d), major = d % 90 === 0;
+    s += `<line class="s-tick" x1="${x}" x2="${x}" y1="${Y(0)}" y2="${Y(0) + (major ? 8 : 4)}"/>`;
+    if (major) s += `<text class="s-num" x="${x}" y="${Y(0) + 21}" text-anchor="middle">${d}°</text>`;
+  }
+  const dirs = [[0, '正面'], [90, '右侧'], [180, '背面'], [270, '左侧']];
+  for (const [d, t] of dirs) s += `<text class="s-dir" x="${X(d)}" y="${Y(0) + 36}" text-anchor="middle">${t}</text>`;
+  const fh = M.faces.find((f) => f.id === 'herFace'), fm = M.faces.find((f) => f.id === 'hisFace');
+  const lab = (deg, y, txt, cls) => `<text class="s-lab ${cls}" x="${X(deg).toFixed(1)}" y="${Y(y).toFixed(1)}" text-anchor="middle">${txt}</text>`;
+  // one row of labels above the strip, each with a leader to the feature it names
+  const callouts = [
+    [stoneAt.her.d, Y(stoneAt.her.y + stoneAt.her.r), '女戒主石', 'on-her'],
+    [fh.nose, Y(M.Jdeg(fh.nose) + gap), '她的侧脸', 'on-her'],
+    [fm.nose, Y(M.Jdeg(fm.nose)), '他的侧脸', 'on-his'],
+    [stoneAt.his.d, Y(stoneAt.his.y + stoneAt.his.r), '男戒主石', 'on-his'],
+    [241, Y(M.Jdeg(241) + gap), '断口', 'on-her'],
+    [284, Y(M.Jdeg(284)), '断口', 'on-his'],
+  ];
+  const rowY = padT - 20;
+  for (const [d, py, txt, cls] of callouts) {
+    const x = X(d);
+    s += `<line class="s-lead" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${rowY + 5}" y2="${(py - 2).toFixed(1)}"/><circle class="s-dot ${cls}" cx="${x.toFixed(1)}" cy="${py.toFixed(1)}" r="2.2"/>`;
+    s += `<text class="s-lab ${cls}" x="${x.toFixed(1)}" y="${rowY}" text-anchor="middle">${txt}</text>`;
+  }
+  s += `<text class="s-side" x="${padL - 8}" y="${Y(H + gap - 1.2)}" text-anchor="end">女</text><text class="s-side" x="${padL - 8}" y="${Y(1.2)}" text-anchor="end">男</text>`;
+  svg.innerHTML = s;
+})();
+
+// ---------- numbers ----------
+(function fillNumbers() {
+  const f = (v, d = 2) => v.toFixed(d);
+  const R = REPORT;
+  const rows = [
+    ['女戒内周 / 内径', `${f(DESIGN.womenCirc, 1)} / ${f(R.herInnerDia)} mm`],
+    ['男戒内周 / 内径', `${f(DESIGN.menCirc, 1)} / ${f(R.hisInnerDia)} mm`],
+    ['合拢总高', `${f(H, 1)} mm`],
+    ['女戒戒圈高度', `${f(R.herMinHeight)} – ${f(H - R.jMin)} mm`],
+    ['男戒戒圈高度', `${f(R.hisMinHeight)} – ${f(R.jMax)} mm`],
+    ['女戒壁厚（上沿 / 接合处）', `${f(R.herTopWall)} / ${f(R.herWallAtSeam[0])}–${f(R.herWallAtSeam[1])} mm`],
+    ['男戒戒身壁厚', `${f(R.hisBodyWall)} mm`],
+    ['接合面最窄接触宽度', `${f(R.minContactWidth)} mm`],
+    ['接合线最陡处', `${f(R.maxSeamSlopeDeg, 0)}°（小于 90°，无倒扣）`],
+    ['主石', `女 ${f(DESIGN.herStone.d, 1)} mm（约 0.2 ct）· 男 ${f(DESIGN.hisStone.d, 1)} mm（约 0.13 ct）`],
+    ['镶口离接合面', `女 ${f(R.settingClearance.her)} mm · 男 ${f(R.settingClearance.his)} mm`],
+    ['金属体积（不含镶口）', `女 ${f(VOL.her / 1000, 3)} cm³ · 男 ${f(VOL.his / 1000, 3)} cm³`],
+    ['估算重量', `女 约 ${f((VOL.her / 1000) * 15.1, 1)} g（18K 玫瑰金）· 男 约 ${f((VOL.his / 1000) * 20.7, 1)} g（Pt950）`],
+  ];
+  document.getElementById('nums').innerHTML = rows.map(([k, v]) => `<div class="row"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+})();
+
+} catch (err) {
+  console.error(err);
+  for (const el of document.querySelectorAll('.cv')) el.innerHTML = '<p class="err">三维视图没能加载：' + String(err && err.message || err) + '</p>';
+}
+</script>
